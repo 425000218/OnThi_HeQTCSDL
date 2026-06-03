@@ -44,6 +44,17 @@ git branch -M main
 git push -u origin main
 ```
 
+## 8.1 Giải thích thêm về upstream và cách làm dễ hơn
+- Lệnh `git push -u origin main` sẽ đẩy nhánh `main` lên remote `origin` và thiết lập upstream cho nhánh local.
+- Sau đó, bạn có thể chỉ cần dùng `git push` hoặc `git pull` mà không cần chỉ rõ remote và nhánh nữa.
+- Nếu bạn tạo repo trên GitHub trước và dùng `git clone https://github.com/<your-username>/<repo-name>.git`, thì quy trình dễ hơn:
+  1. `git clone <url>`
+  2. sửa file
+  3. `git add .`
+  4. `git commit -m "..."`
+  5. `git push`
+- Vì `git clone` đã tự động thiết lập remote `origin` và upstream cho nhánh chính.
+
 ## 9. Nếu đã có remote và chỉ cần cập nhật lần sau
 ```powershell
 git add .
