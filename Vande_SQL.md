@@ -288,3 +288,55 @@
   - điểm khác nhau giữa các loại truy vấn,
   - lý do dùng transaction và trigger.
 - Học sinh nên trả lời bằng cách nhấn mạnh "toàn vẹn dữ liệu" và "tính nhất quán giữa bảng cha và bảng con".
+
+## 9. Ví dụ câu hỏi giáo viên và trả lời mẫu
+
+### 9.1 Câu hỏi về bảng và quan hệ
+- "Vì sao `HoaDon` cần trường `MaKH`?"
+  - Trả lời: vì `MaKH` liên kết hóa đơn với khách hàng, giúp xác định ai mua và truy vấn thông tin khách hàng.
+- "Cặp khóa chính `(MaHD, MaSP)` trong `CTHD` có ý nghĩa gì?"
+  - Trả lời: mỗi hóa đơn có thể chứa nhiều sản phẩm, nên cặp này xác định duy nhất mỗi dòng chi tiết.
+
+### 9.2 Câu hỏi về ràng buộc và toàn vẹn dữ liệu
+- "Khóa ngoại khác khóa chính như thế nào?"
+  - Trả lời: khóa chính xác định duy nhất dòng trong một bảng, khóa ngoại liên kết dữ liệu giữa hai bảng.
+- "Nếu bỏ `NOT NULL` thì sẽ xảy ra vấn đề gì?"
+  - Trả lời: cột có thể nhận `NULL`, gây lỗi khi tính toán như tổng doanh thu hoặc lọc dữ liệu.
+- "Không dùng constraint thì dữ liệu cần đảm bảo những tính chất nào?"
+  - Trả lời: cần đảm bảo toàn vẹn tham chiếu, tính duy nhất, tính không rỗng, tính nhất quán và tính chính xác.
+
+### 9.3 Câu hỏi về truy vấn
+- "Khi nào dùng `JOIN` và khi nào dùng sub-query?"
+  - Trả lời: dùng `JOIN` khi cần kết hợp hai bảng cùng lúc; dùng sub-query khi cần kiểm tra điều kiện tồn tại hoặc lọc theo tập con.
+- "Phân biệt `WHERE` và `HAVING` trong GROUP BY."
+  - Trả lời: `WHERE` lọc trước khi nhóm, `HAVING` lọc sau khi nhóm.
+
+### 9.4 Câu hỏi về transaction
+- "Tại sao phải dùng `BEGIN TRANSACTION` và `COMMIT`?"
+  - Trả lời: để đảm bảo các thao tác liên quan là một đơn vị nguyên tử; nếu có lỗi thì rollback về trạng thái ban đầu.
+- "Isolation là gì và tại sao quan trọng?"
+  - Trả lời: isolation xác định cách các transaction cùng chạy đồng thời không ảnh hưởng nhau, giúp tránh dirty read, nonrepeatable read và phantom read.
+
+### 9.5 Câu hỏi về trigger
+- "Trigger khác constraint ở điểm nào?"
+  - Trả lời: constraint kiểm tra dữ liệu đơn giản và nhanh, trigger thực hiện logic phức tạp sau khi thao tác dữ liệu xảy ra.
+- "Khi nào nên dùng trigger cho `CTHD`?"
+  - Trả lời: khi cần gán giá bán tự động hoặc xử lý dữ liệu phức tạp mà constraint không làm được.
+
+  Những điểm cần lưu ý
+GO
+
+Nếu chạy trong SSMS hoặc sqlcmd thì tốt.
+Nếu dùng client khác không hiểu GO, cần tách batch hoặc xóa GO.
+trg_AutoUpdateNgayLapHD
+
+Mỗi khi cập nhật HoaDon, trigger sẽ đặt lại NgayLapHD thành ngày hiện tại.
+Đây là hành vi logic, không phải lỗi cú pháp, nhưng nên biết vì có thể thay đổi dữ liệu không mong muốn.
+trg_DefaultDonGiaBan
+
+Trigger chỉ xử lý khi DonGiaBan = 0.
+Nếu người dùng cố gắng chèn NULL thì vẫn sẽ lỗi vì cột DonGiaBan là NOT NULL.
+sp_GiamGiaLaptopVaCapNhatCTHD
+
+Nếu không tìm thấy sản phẩm Laptop, biến @DonGiaMoi sẽ là NULL; điều kiện IF @DonGiaMoi < 500 không thực hiện rollback.
+Với dữ liệu hiện tại, Laptop tồn tại nên không gây lỗi, nhưng đây là điểm logic cần lưu ý.
